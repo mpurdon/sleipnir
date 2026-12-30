@@ -234,66 +234,17 @@ export function ServicesDrawer({
               </div>
               {isOpen && (
                 <div className="catalog-row-detail">
-                  <AliasEditor
-                    key={a.alias}
-                    alias={a.alias}
-                    onRenamed={async (next) => {
-                      const out = await renameAccount(a.alias, next);
-                      onImported(out.accounts);
-                      onStateChange(out.state);
-                      setExpanded(next);
-                    }}
-                  />
-                  <div className="catalog-row-controls">
-                    <SelPills
-                      envs={standalone ? [] : envs}
-                      modes={modes}
-                      sel={s}
-                      onChange={(v) => setSels((prev) => ({ ...prev, [key]: v }))}
+                  <div className="catalog-row-profile">
+                    <AliasEditor
+                      key={a.alias}
+                      alias={a.alias}
+                      onRenamed={async (next) => {
+                        const out = await renameAccount(a.alias, next);
+                        onImported(out.accounts);
+                        onStateChange(out.state);
+                        setExpanded(next);
+                      }}
                     />
-
-                    <div className="role-line">
-                      <span className="label" style={{ color: "var(--c-dim)" }}>
-                        ROLE
-                      </span>
-                      {resolution.ok ? (
-                        <span className="role-effective">
-                          {resolution.role}
-                          {resolution.fellBackFrom && (
-                            <span className="label" style={{ color: "var(--c-yellow)", marginLeft: 8 }}>
-                              ↓ {modeMeta(resolution.mode).label}
-                            </span>
-                          )}
-                        </span>
-                      ) : (
-                        <span className="role-effective" style={{ color: "var(--c-yellow)" }}>
-                          {resolution.reason}
-                        </span>
-                      )}
-                    </div>
-
-                    {rolesHere.length > 0 && (!resolution.ok || rolesHere.length > 1) && (
-                      <div className="role-picker">
-                        <span className="label" style={{ color: "var(--c-dim)" }}>
-                          USE FOR {modeMeta(s.mode).label}
-                        </span>
-                        {rolesHere.map((r) => {
-                          const active = resolution.ok && resolution.role === r;
-                          return (
-                            <button
-                              key={r}
-                              className="role-cell-item role-radio hover-glow"
-                              style={{ color: active ? modeMeta(s.mode).color : "var(--c-dim)" }}
-                              title={`Use ${r} when engaging ${modeMeta(s.mode).label}`}
-                              onClick={() => pickRole(a, s.env, s.mode, r)}
-                            >
-                              {active ? "◉" : "○"} {r}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-
                     <HoldButton
                       label={standalone ? `ENGAGE ${modeMeta(s.mode).label}` : `ENGAGE ${ENV_LABELS[s.env]}/${modeMeta(s.mode).label}`}
                       holdLabel={`HOLD — ADMIN → ${ENV_LABELS[s.env]}`}
@@ -316,6 +267,60 @@ export function ServicesDrawer({
                       }
                       className="catalog-engage"
                     />
+                  </div>
+                  <div className="catalog-row-controls">
+                    <SelPills
+                      columns
+                      envs={standalone ? [] : envs}
+                      modes={modes}
+                      sel={s}
+                      onChange={(v) => setSels((prev) => ({ ...prev, [key]: v }))}
+                    />
+
+                    <div className="role-panel">
+                      <div className="role-line">
+                        <span className="label" style={{ color: "var(--c-dim)" }}>
+                          ROLE
+                        </span>
+                        {resolution.ok ? (
+                          <span className="role-effective">
+                            {resolution.role}
+                            {resolution.fellBackFrom && (
+                              <span className="label" style={{ color: "var(--c-yellow)", marginLeft: 8 }}>
+                                ↓ {modeMeta(resolution.mode).label}
+                              </span>
+                            )}
+                          </span>
+                        ) : (
+                          <span className="role-effective" style={{ color: "var(--c-yellow)" }}>
+                            {resolution.reason}
+                          </span>
+                        )}
+                      </div>
+
+                      {rolesHere.length > 0 && (!resolution.ok || rolesHere.length > 1) && (
+                        <div className="role-picker">
+                          <span className="label" style={{ color: "var(--c-dim)" }}>
+                            USE FOR {modeMeta(s.mode).label}
+                          </span>
+                          {rolesHere.map((r) => {
+                            const active = resolution.ok && resolution.role === r;
+                            return (
+                              <button
+                                key={r}
+                                className="role-cell-item role-radio hover-glow"
+                                style={{ color: active ? modeMeta(s.mode).color : "var(--c-dim)" }}
+                                title={`Use ${r} when engaging ${modeMeta(s.mode).label}`}
+                                onClick={() => pickRole(a, s.env, s.mode, r)}
+                              >
+                                <span aria-hidden="true">{active ? "◉" : "○"}</span>
+                                <span className="role-radio-name">{r}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               )}

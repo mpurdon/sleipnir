@@ -29,20 +29,23 @@ export function clampSel(sel: Sel, envs: Env[], modes: Mode[]): Sel {
   return { env, mode };
 }
 
-/** Small env/mode selector pills shared by project cards and service rows. */
+/** Small env/mode selector pills shared by project cards and service rows.
+ * `columns` stacks each group vertically, env beside access level. */
 export function SelPills({
   envs,
   modes,
   sel,
   onChange,
+  columns = false,
 }: {
   envs: Env[];
   modes: Mode[];
   sel: Sel;
   onChange: (s: Sel) => void;
+  columns?: boolean;
 }) {
   return (
-    <div className="sel-pills">
+    <div className={`sel-pills${columns ? " sel-pills-columns" : ""}`}>
       <div className="pill-row pill-row-mini">
         {ENVS.filter((e) => envs.includes(e)).map((e) => (
           <button
